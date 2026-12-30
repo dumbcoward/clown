@@ -1,0 +1,111 @@
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: linear-gradient(to top, #faf8f8 0%, #f14b6f 100%);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#welcome-message {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: 50%;
+  z-index: 5;
+  box-sizing: border-box;
+  max-width: calc(100vw - 16px);
+  padding: 4px 8px;
+  transform: translateX(-50%);
+  /* border: 1px solid rgba(0, 0, 0, 0.15); */
+  /* border-radius: 10px; */
+  background: rgba(255, 255, 255, 0);
+  /* box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12); */
+  color: transparent;
+  font-family: times, serif;
+  font-size: clamp(0.75rem, 5vw, 3rem);
+  line-height: 1.1;
+  -webkit-text-stroke: 1px #333;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 2000ms ease;
+}
+
+#welcome-message.is-visible {
+  opacity: 1;
+}
+
+#welcome-message.is-fading {
+  opacity: 0;
+}
+
+#welcome-message[hidden] {
+  display: none;
+}
+
+#status {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #333;
+  background: #fff;
+  font: 48px times, serif;
+  -webkit-text-stroke: 1px #333;
+  opacity: 1;
+  transition: opacity 3000ms ease;
+  color: transparent;
+}
+
+#status[hidden] {
+  display: none;
+}
+
+#status[data-error="true"] {
+  padding: 24px;
+  color: #a00;
+  text-align: center;
+}
+
+#status.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+canvas.is-kissing {
+  cursor: none;
+}
+
+.kiss-animation {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  font-size: 48px;
+  line-height: 1;
+  transform: translate(-50%, -50%) scale(0.6);
+  animation: kiss-pop 400ms ease-out forwards;
+}
+
+@keyframes kiss-pop {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--kiss-rotation)) scale(0.6);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--kiss-rotation)) scale(2.5);
+  }
+}
