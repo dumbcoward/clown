@@ -8,7 +8,7 @@ body,
 
 body {
   overflow: hidden;
-  background: linear-gradient(to top, #faf8f8 0%, #f14b6f 100%);
+  background: linear-gradient(to top, #4b1622 0%, #ffe9ac 100%);
 }
 
 canvas {
@@ -35,7 +35,7 @@ canvas {
   font-family: times, serif;
   font-size: clamp(0.75rem, 5vw, 3rem);
   line-height: 1.1;
-  -webkit-text-stroke: 1px #333;
+  -webkit-text-stroke: 0.5px #000000;
   text-align: center;
   white-space: nowrap;
   pointer-events: none;
@@ -63,7 +63,7 @@ canvas {
   color: #333;
   background: #fff;
   font: 48px times, serif;
-  -webkit-text-stroke: 1px #333;
+  -webkit-text-stroke: 0.5px #000000;
   opacity: 1;
   transition: opacity 3000ms ease;
   color: transparent;

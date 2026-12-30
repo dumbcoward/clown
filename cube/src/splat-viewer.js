@@ -24,6 +24,11 @@ const meowAudioUrls = Object.values(
 const SPLAT_CULL_ORIGIN = new THREE.Vector3(0, 0, 0);
 const SPLAT_CULL_RADIUS = 1.5;
 
+// Direction from the camera target; change x, y, z to adjust the starting angle.
+const CAMERA_START_DIRECTION = new THREE.Vector3(-1.5, 1.5, 3);
+// Distance from the camera target, in scene units.
+const CAMERA_START_DISTANCE = 6.176;
+
 async function loadMeowAudioPlayers() {
     if (meowAudioUrls.length === 0) {
         throw new Error('No meow audio files were found in src/assets.');
@@ -303,16 +308,16 @@ async function startViewer() {
     addSplatCulling(splat);
 
     const focusPoint = SPLAT_CULL_ORIGIN.clone().sub(center);
-    const distance = SPLAT_CULL_RADIUS * 2;
     controls.target.copy(focusPoint);
     camera.near = Math.max(SPLAT_CULL_RADIUS / 1000, 0.001);
-    camera.far = distance + SPLAT_CULL_RADIUS * 8;
-    camera.position.copy(focusPoint).add(
-        new THREE.Vector3(0, SPLAT_CULL_RADIUS * 0.2, distance),
-    );
+    camera.far = CAMERA_START_DISTANCE + SPLAT_CULL_RADIUS * 8;
+    const cameraStartOffset = CAMERA_START_DIRECTION.clone()
+        .normalize()
+        .multiplyScalar(CAMERA_START_DISTANCE);
+    camera.position.copy(focusPoint).add(cameraStartOffset);
     camera.updateProjectionMatrix();
     controls.minDistance = SPLAT_CULL_RADIUS * 0.1;
-    controls.maxDistance = SPLAT_CULL_RADIUS * 4;
+    controls.maxDistance = Math.max(SPLAT_CULL_RADIUS * 4, CAMERA_START_DISTANCE);
     controls.update();
 
     function resize() {
