@@ -20,3 +20,5 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./cube/dist
           publish_branch: gh-pages
+    permissions:
+      contents: write
