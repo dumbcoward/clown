@@ -12,6 +12,7 @@ import {
 const app = document.querySelector('#app');
 const status = document.querySelector('#status');
 const welcomeMessage = document.querySelector('#welcome-message');
+const kissCounter = document.querySelector('#kiss-counter');
 const meowAudioUrls = Object.values(
     import.meta.glob('./assets/meow*.m4a', {
         eager: true,
@@ -107,10 +108,10 @@ function addMomoHitbox(scene, bounds, center) {
     const hitboxBounds = bounds.clone().translate(center.clone().negate());
 
     // Scale the centered model bounds to fit the clickable region.
-    const hitboxScale = new THREE.Vector3(0.1, 0.075, 0.14);
+    const hitboxScale = new THREE.Vector3(0.1, 0.07, 0.12);
 
     // Offset uses scene units; Euler rotation uses radians.
-    const hitboxOffset = new THREE.Vector3(0.115, -0.15, 0.373);
+    const hitboxOffset = new THREE.Vector3(0.115, -0.15, 0.35);
     const hitboxRotation = new THREE.Euler(0, 0, 0);
     hitboxBounds.min.multiply(hitboxScale).add(hitboxOffset);
     hitboxBounds.max.multiply(hitboxScale).add(hitboxOffset);
@@ -128,6 +129,11 @@ function addMomoHitbox(scene, bounds, center) {
     hitbox.position.copy(hitboxCenter);
     hitbox.rotation.copy(hitboxRotation);
     scene.add(hitbox);
+
+    // optional debug outline for the hitbox
+    const outline = new THREE.Box3Helper(hitboxBounds, 0x00aaff);
+    outline.rotation.copy(hitboxRotation);
+    //scene.add(outline);
 
     return hitbox;
 }
@@ -152,6 +158,7 @@ function addMomoHitboxInteraction(hitbox, camera, canvas, meowAudioPlayers) {
     const maxKissRotationDegrees = 90;
     let pointerDown = null;
     let activeKissAnimations = 0;
+    let kissCount = 0;
 
     function isPointerOverHitbox(event) {
         const rect = canvas.getBoundingClientRect();
@@ -241,6 +248,9 @@ function addMomoHitboxInteraction(hitbox, camera, canvas, meowAudioPlayers) {
 
         playKissAnimation(event);
         playRandomMeow(meowAudioPlayers);
+        kissCount++;
+        kissCounter.textContent = `${kissCount}`;
+        kissCounter.hidden = false;
     });
 
     canvas.addEventListener('pointercancel', () => {

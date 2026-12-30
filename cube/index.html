@@ -9,10 +9,13 @@
   </head>
   <body>
     <main id="app" aria-label="Interactive Gaussian splat viewer"></main>
-    <div id="welcome-message" role="note">
+    <div id="kiss-counter" class="page-text" role="status" aria-live="polite" aria-atomic="true" hidden>
+      0 kisses
+    </div>
+    <div id="welcome-message" class="page-text" role="note">
       momo is resting, but you may give him a kiss.
     </div>
-    <div id="status" role="status">loading angel</div>
+    <div id="status" class="page-text" role="status">loading angel</div>
     <script type="module" src="./src/splat-viewer.js"></script>
   </body>
 </html>
